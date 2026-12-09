@@ -8,21 +8,50 @@
     <link rel="apple-touch-icon" sizes="180x180" href="https://zeipara.github.io/site/apple-touch-icon-180x180.png">
     <link rel="icon_iphone" herf="https://zeipara.github.io/site/favicon.ico">
     <style>
+      :root {
+        --header-height: 100px;
+      }
       .header {
         position: fixed;
         margin-top: 0px;
         width: 100%;
-        height: 70px;
-        font-size: 65px;
-        text-align: center;
+        height: var(--header-height);
+        font-size: var(--header-height) - 5;
         box-shadow: 0 10px 5px rgba(0, 0, 0, 0.15);
         background: #ffffff;
+      }
+      .header-title {
+        justify-content: center;
+        align-items: center;
+      }
+      .header-collapser {
+        justify-content: end;
+        align-items: end;
+      }
+      .body-content {
+        margin-top: var(--header-height);
       }
     </style>
   </head>
   <body>
     <div class="header">
-      EDZP
+      <div class="header-title">EDZP</div>
+      <div class="header-collapser" onclick="collapse()">ヘッダーを折りたたむ</div>
     </div>
+    <div class="body-content">
+      
+    </div>
+    <script>
+      function collapse() {
+        const header = document.querySelector(".header");
+        if (header.style.display=='block') {
+          header.style.display = 'none';
+          root.style.setProperty('--header-height', '0px');
+        } else {
+          header.style.display = 'block';
+          root.style.setProperty('--header-height', '100px');
+        }
+      }
+    </script>
   </body>
 </html>
