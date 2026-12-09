@@ -6,30 +6,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="icon" href="https://zeipara.github.io/site/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="https://zeipara.github.io/site/apple-touch-icon-180x180.png">
-    <link rel="icon_iphone" herf="https://zeipara.github.io/site/favicon.ico">
     <style>
       :root {
         --header-height: 100px;
       }
+
+      body {
+        margin: 0;
+      }
+
       .header {
         position: fixed;
-        margin-top: 0px;
+        top: 0;
+        left: 0;
         width: 100%;
         height: var(--header-height);
-        font-size: var(--header-height) - 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        padding: 0 20px;
+        font-size: calc(var(--header-height) - 5px);
         box-shadow: 0 10px 5px rgba(0, 0, 0, 0.15);
         background: #ffffff;
       }
-      .header-title {
-        justify-content: center;
-        align-items: center;
-      }
+
       .header-collapser {
-        justify-content: end;
-        align-items: end;
+        cursor: pointer;
+        font-size: 16px;
       }
+
       .body-content {
-        margin-top: var(--header-height);
+        padding-top: var(--header-height);
       }
     </style>
   </head>
@@ -38,19 +46,22 @@
       <div class="header-title">EDZP</div>
       <div class="header-collapser" onclick="collapse()">ヘッダーを折りたたむ</div>
     </div>
-    <div class="body-content">
-      
-    </div>
+
+    <div class="body-content"></div>
+
     <script>
+      const root = document.documentElement;
+      const header = document.querySelector(".header");
+      let isCollapsed = false;
+
       function collapse() {
-        const header = document.querySelector(".header");
-        if (header.style.display=='block') {
-          header.style.display = 'none';
-          root.style.setProperty('--header-height', '0px');
-        } else {
-          header.style.display = 'block';
-          root.style.setProperty('--header-height', '100px');
-        }
+        isCollapsed = !isCollapsed;
+
+        header.style.display = isCollapsed ? "none" : "flex";
+        root.style.setProperty(
+          "--header-height",
+          isCollapsed ? "0px" : "100px"
+        );
       }
     </script>
   </body>
