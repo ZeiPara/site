@@ -59,7 +59,17 @@
       <h2>歴史</h2>
       <a href="https://zeipara.github.io/site/ed/history/sort/">並び替えクイズ</a>
     </div>
-
+    <div id="tcomment"></div>
+    <script src="https://cdn.jsdelivr.net/npm/twikoo@2.0.20/dist/twikoo.min.js"></script>
+    <script>
+      twikoo.init({
+        envId: "https://twikoo-vercel-fyfld33b1-kurosio.vercel.app", // CloudBase: envId; Vercel / Netlify / self-hosted: the deployment URL
+        el: "#tcomment",
+        // region: 'ap-guangzhou', // CloudBase region, defaults to ap-shanghai
+        // path: location.pathname, // custom JS path used to distinguish articles
+        lang: 'ja',
+      });
+    </script>
     <script>
       const root = document.documentElement;
       const header = document.querySelector(".header");
