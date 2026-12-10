@@ -396,6 +396,17 @@
     </fieldset>
 </aside>
 </div>
+<div id="tcomment"></div>
+    <script src="https://cdn.jsdelivr.net/npm/twikoo@2.0.20/dist/twikoo.min.js"></script>
+    <script>
+      twikoo.init({
+        envId: "https://twikoo-vercel-fyfld33b1-kurosio.vercel.app", // CloudBase: envId; Vercel / Netlify / self-hosted: the deployment URL
+        el: "#tcomment",
+        // region: 'ap-guangzhou', // CloudBase region, defaults to ap-shanghai
+        // path: location.pathname, // custom JS path used to distinguish articles
+        lang: 'ja',
+      });
+    </script>
     
 <script>
 // 全200以上の項目を時系列に完全統合した配列
