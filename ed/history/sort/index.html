@@ -9,6 +9,10 @@
     <link rel="icon_iphone" herf="https://zeipara.github.io/site/favicon.ico">
     <title>歴史並び替えクイズ（総合版）</title>
     <style>
+    :root {
+        --header-height: 100px;
+    }
+
     html,
     body,
     body * {
@@ -33,6 +37,39 @@
         color: #333;
         margin: 0;
         padding: 20px;
+    }
+
+    .header {
+        position: fixed;
+        z-index: 10;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: var(--header-height);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        padding: 0 20px;
+        font-size: calc(var(--header-height) - 5px);
+        box-shadow: 0 10px 5px rgba(0, 0, 0, 0.15);
+        background: #ffffff;
+    }
+
+    .header-collapser {
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .body-content {
+        padding-top: var(--header-height);
+    }
+
+    .header-uncollapser {
+        display: none;
+        cursor: pointer;
+        font-size: 20px;
+        justify-content: end;
     }
 
     .bold-text {
@@ -60,7 +97,7 @@
 
     .period-sidebar {
         position: sticky;
-        top: 20px;
+        top: calc(var(--header-height) + 20px);
     }
 
     h1 {
@@ -339,6 +376,12 @@
 </head>
 <body  oncopy="return false;" oncontextmenu="return false;">
 
+<div class="header">
+    <div class="header-title"><a href="https://zeipara.github.io/site/ed/home/" style="text-decoration:none;color:#000000;">EDZP</a></div>
+    <div class="header-collapser" onclick="collapse()">ヘッダーを折りたたむ</div>
+</div>
+<div class="header-uncollapser" onclick="collapse()">ヘッダーを表示する</div>
+<div class="body-content">
 <div class="page-layout">
 <div class="container">
     <h1>歴史出来事 並び替えクイズ</h1>
@@ -397,6 +440,7 @@
 </aside>
 </div>
 <div id="tcomment"></div>
+</div>
     <script src="https://cdn.jsdelivr.net/npm/twikoo@2.0.20/dist/twikoo.min.js"></script>
     <script>
       twikoo.init({
@@ -1014,6 +1058,22 @@ function checkAnswer() {
 
 window.onload = generateQuiz;
 </script>
+<script>
+const root = document.documentElement;
+const header = document.querySelector(".header");
+const uncollapser = document.querySelector(".header-uncollapser");
+let isCollapsed = false;
 
+function collapse() {
+    isCollapsed = !isCollapsed;
+
+    header.style.display = isCollapsed ? "none" : "flex";
+    uncollapser.style.display = isCollapsed ? "flex" : "none";
+    root.style.setProperty(
+        "--header-height",
+        isCollapsed ? "20px" : "100px"
+    );
+}
+</script>
 </body>
 </html>
